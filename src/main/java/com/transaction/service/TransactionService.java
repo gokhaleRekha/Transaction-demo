@@ -1,9 +1,8 @@
 package com.transaction.service;
 
-<<<<<<< HEAD
+
 import java.math.BigDecimal;
-=======
->>>>>>> cc55d9aebbf733946957ffff6e74847dce4a5e2d
+
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -26,7 +25,7 @@ public class TransactionService {
 	private static Logger logger = LoggerFactory.getLogger(TransactionService.class);
 
 	/**
-<<<<<<< HEAD
+
 	 * service class method to calculate reward points when the total amount is
 	 * given
 	 * 
@@ -47,54 +46,10 @@ public class TransactionService {
 			BigDecimal over50 = bigDecimal.subtract(BigDecimal.valueOf(50));
 			points += over50.intValue();
 		}
-
-=======
-	 * service class method to find reward points for all the transaction for each
-	 * customer month wise
-	 * 
-	 * @return
-	 * @throws ResourceNotFoundException
-	 */
-	public Map<String, Map<String, Integer>> getRewards() throws ResourceNotFoundException {
-		logger.info("starting getRewards method");
-		List<Transaction> listOfTransaction = transactionRepository.findAll();
-		if (listOfTransaction.isEmpty()) {
-			logger.warn("No transaction found");
-			throw new ResourceNotFoundException("RESOURCE_NOT_FOUND");
-		}
-		Map<String, Map<String, Integer>> result = new HashMap<>();
-		for (Transaction t1 : listOfTransaction) {
-			String customerName = t1.getCustomerName();
-			String month = t1.getDate().getMonth().toString();
-			int points = calculatePoints(t1.getAmount());
-			result.putIfAbsent(customerName, new HashMap<>());
-			Map<String, Integer> monthlyPoints = result.get(customerName);
-			monthlyPoints.put(month, monthlyPoints.getOrDefault(month, 0) + points);
-		}
-		return result;
-	}
-	
-	/**
-	 * service class method to calculate reward points when the total amount is
-	 * given
-	 * 
-	 * @param amount
-	 * @return
-	 */
-
-	public int calculatePoints(double amount) {
-		logger.info("Inside calicaulatePoints method which calculates reward points");
-		int points = 0;
-		if (amount > 100) {
-			points += (amount - 100) * 2;
-			points += 50;
-
-		} else if (amount <= 100 && amount > 50)
-			points += (amount - 50);
->>>>>>> cc55d9aebbf733946957ffff6e74847dce4a5e2d
 		return points;
 	}
 
+	
 	/**
 	 * Service class method to get the reward point for specific customer for a
 	 * specified amount of time

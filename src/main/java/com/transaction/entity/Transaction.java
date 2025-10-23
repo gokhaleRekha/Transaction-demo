@@ -1,18 +1,14 @@
 package com.transaction.entity;
 
-<<<<<<< HEAD
 import java.math.BigDecimal;
-=======
->>>>>>> cc55d9aebbf733946957ffff6e74847dce4a5e2d
-import java.time.LocalDate;
 
+import java.time.LocalDate;
 import jakarta.persistence.Entity;
 
 @Entity
 public class Transaction {
 	private Long transactionId;
 	private String customerName;
-<<<<<<< HEAD
 	private BigDecimal amount;
 	private LocalDate date;
 
@@ -24,11 +20,6 @@ public class Transaction {
 		this.amount = amount;
 	}
 
-=======
-	private Double amount;
-	private LocalDate date;
-
->>>>>>> cc55d9aebbf733946957ffff6e74847dce4a5e2d
 	public Long getTransactionId() {
 		return transactionId;
 	}
@@ -45,17 +36,6 @@ public class Transaction {
 		this.customerName = customerName;
 	}
 
-<<<<<<< HEAD
-=======
-	public Double getAmount() {
-		return amount;
-	}
-
-	public void setAmount(Double amount) {
-		this.amount = amount;
-	}
->>>>>>> cc55d9aebbf733946957ffff6e74847dce4a5e2d
-
 	public LocalDate getDate() {
 		return date;
 	}
@@ -68,15 +48,9 @@ public class Transaction {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-<<<<<<< HEAD
-	
 
 	public Transaction(Long transactionId, String customerName, BigDecimal amount, LocalDate date) {
-=======
 
-	public Transaction(Long transactionId, String customerName, Double amount, LocalDate date) {
->>>>>>> cc55d9aebbf733946957ffff6e74847dce4a5e2d
-		super();
 		this.transactionId = transactionId;
 		this.customerName = customerName;
 		this.amount = amount;
@@ -89,9 +63,4 @@ public class Transaction {
 				+ ", date=" + date + "]";
 	}
 
-<<<<<<< HEAD
-	
-
-=======
->>>>>>> cc55d9aebbf733946957ffff6e74847dce4a5e2d
 }
